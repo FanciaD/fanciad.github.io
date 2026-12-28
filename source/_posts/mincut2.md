@@ -3,7 +3,7 @@ title: '[paper] Undirected Mincut'
 date: '2025-04-21 07:13:21'
 updated: '2025-04-21 07:13:21'
 tags: Fancia
-permalink: SkyofTwilight/
+permalink: FairiesatPlay/
 description: Undirected Mincut
 mathjax: true
 ---
