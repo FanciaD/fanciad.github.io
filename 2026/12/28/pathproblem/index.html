@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha256-dABdfBfUoC8vJUBOwGVdm8L9qlMWaHTIfXt+7GnZCIo=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"fanciad.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.23.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"copycode":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="An Ultimate Collection about Path Problems 开点超级大坑，把之前写过的一百个东西合并起来。东西非常多，所以善用目录跳转。 顾名思义，路径问题一般是让你找满足某个条件的最优路径，比如最短路，或者最短瓶颈路（比如MST），等等。 问题本身很简单，但我们有一万个不同的情形。让情况变得更复杂的是，这些情形通常可以 Direct Product 起来：  无向图 v">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fancia&#39;s Blog">
+<meta property="og:url" content="https://fanciad.github.io/2026/12/28/pathproblem/index.html">
+<meta property="og:site_name" content="Fancia&#39;s Blog">
+<meta property="og:description" content="An Ultimate Collection about Path Problems 开点超级大坑，把之前写过的一百个东西合并起来。东西非常多，所以善用目录跳转。 顾名思义，路径问题一般是让你找满足某个条件的最优路径，比如最短路，或者最短瓶颈路（比如MST），等等。 问题本身很简单，但我们有一万个不同的情形。让情况变得更复杂的是，这些情形通常可以 Direct Product 起来：  无向图 v">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-28T09:26:02.912Z">
+<meta property="article:modified_time" content="2026-12-28T09:26:02.912Z">
+<meta property="article:author" content="Fancia and her friends">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://fanciad.github.io/2026/12/28/pathproblem/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://fanciad.github.io/2026/12/28/pathproblem/","path":"2026/12/28/pathproblem/","title":""}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title> | Fancia's Blog</title><meta name="robots" content="noindex">
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Fancia's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="Search" role="button">
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-about"><a href="/AllAboutUs/" rel="section"><i class="fa fa-user fa-fw"></i>About</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#an-ultimate-collection-about-path-problems"><span class="nav-number">1.</span> <span class="nav-text">An Ultimate
+Collection about Path Problems</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#minimum-spanning-trees-and-bottleneck-paths"><span class="nav-number">1.1.</span> <span class="nav-text">Minimum Spanning
+Trees and Bottleneck Paths</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#single-source-shortest-paths"><span class="nav-number">1.2.</span> <span class="nav-text">Single-Source Shortest Paths</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#non-negative-undirected-real-weights"><span class="nav-number">1.2.1.</span> <span class="nav-text">Non-negative, Undirected,
+Real Weights</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#non-negative-directed-real-weights"><span class="nav-number">1.2.2.</span> <span class="nav-text">Non-negative, Directed, Real
+Weights</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#negative-integer-weights---weight-scaling-and-low-diameter-decomposition"><span class="nav-number">1.2.3.</span> <span class="nav-text">Negative,
+Integer Weights - Weight Scaling and Low Diameter Decomposition</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#negative-real-weights---the-hard-case"><span class="nav-number">1.2.4.</span> <span class="nav-text">Negative, Real Weights -
+The Hard Case</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#betweenness-remote-sets-and-neutralizaion"><span class="nav-number">1.2.4.1.</span> <span class="nav-text">Betweenness, Remote
+Sets, and Neutralizaion</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#betweenness-and-shortcutting"><span class="nav-number">1.2.4.2.</span> <span class="nav-text">Betweenness and Shortcutting</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#planar-shortest-path"><span class="nav-number">1.2.5.</span> <span class="nav-text">Planar Shortest Path</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#restricted-shortest-paths---time-to-approximate"><span class="nav-number">1.3.</span> <span class="nav-text">Restricted
+Shortest Paths - Time to Approximate!</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#problems-in-the-parallel-world"><span class="nav-number">1.4.</span> <span class="nav-text">Problems in the Parallel
+World</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#parallel-dfs"><span class="nav-number">1.4.1.</span> <span class="nav-text">Parallel DFS</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#parallel-reachability---introducing-shortcutting"><span class="nav-number">1.4.2.</span> <span class="nav-text">Parallel
+Reachability - Introducing Shortcutting</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#parallel-dijkstra---growing-near-lists"><span class="nav-number">1.4.3.</span> <span class="nav-text">Parallel Dijkstra -
+Growing Near Lists</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#all-pair-problems---entering-the-fine-grained-realm"><span class="nav-number">1.5.</span> <span class="nav-text">All-Pair
+Problems - Entering the Fine-Grained Realm</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#dynamic-cases"><span class="nav-number">1.6.</span> <span class="nav-text">Dynamic Cases</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Fancia and her friends</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">41</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-name">tags</span>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://fanciad.github.io/2026/12/28/pathproblem/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Fancia and her friends">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Fancia's Blog">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | Fancia's Blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+
+      <time title="Created: 2026-12-28 09:26:02" itemprop="dateCreated datePublished" datetime="2026-12-28T09:26:02+00:00">2026-12-28</time>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><h1 id="an-ultimate-collection-about-path-problems">An Ultimate
+Collection about Path Problems</h1>
+<p>开点超级大坑，把之前写过的一百个东西合并起来。东西非常多，所以善用目录跳转。</p>
+<p>顾名思义，路径问题一般是让你找满足某个条件的最优路径，比如最短路，或者最短瓶颈路（比如MST），等等。</p>
+<p>问题本身很简单，但我们有一万个不同的情形。让情况变得更复杂的是，这些情形通常可以
+Direct Product 起来：</p>
+<ol type="1">
+<li>无向图 vs 有向图</li>
+<li>非负权图 vs 负权图</li>
+<li>无权 vs 整数边权 vs 实数边权</li>
+<li>s-t vs 单源 vs All-Pair</li>
+<li>正常模型 vs 并行算法 vs 动态插入</li>
+</ol>
+<p>然后情形就变得复杂了起来。这里将会列举一些我读过/做过的东西。</p>
+<h2 id="minimum-spanning-trees-and-bottleneck-paths">Minimum Spanning
+Trees and Bottleneck Paths</h2>
+<p>MST: 找到一个生成树，使得其边权和最小。</p>
+<p>Bottleneck Path：找到一条路径，使得路径上的最大边权最小。</p>
+<p>这两个问题存在着一些相似之处。</p>
+<p>具体的东西可以看 <a href="/2026/12/28/mst-and-bottleneck-path/" title="mst-and-bottleneck-path">这里</a></p>
+<h2 id="single-source-shortest-paths">Single-Source Shortest Paths</h2>
+<h3 id="non-negative-undirected-real-weights">Non-negative, Undirected,
+Real Weights</h3>
+<p>还没读。</p>
+<h3 id="non-negative-directed-real-weights">Non-negative, Directed, Real
+Weights</h3>
+<p>还没读。</p>
+<h3
+id="negative-integer-weights---weight-scaling-and-low-diameter-decomposition">Negative,
+Integer Weights - Weight Scaling and Low Diameter Decomposition</h3>
+<p>参考资料：<a href="/EbariandtheForest/" title="Low Diameter Decomposition">这里</a></p>
+<h3 id="negative-real-weights---the-hard-case">Negative, Real Weights -
+The Hard Case</h3>
+<h4 id="betweenness-remote-sets-and-neutralizaion">Betweenness, Remote
+Sets, and Neutralizaion</h4>
+<p>完全一致的阅读体验：<a href="/OmBlaSras/" title="[paper] Negative Weight SSSP [Second Edition]">这里</a></p>
+<h4 id="betweenness-and-shortcutting">Betweenness and Shortcutting</h4>
+<p>在路上了。</p>
+<h3 id="planar-shortest-path">Planar Shortest Path</h3>
+<p>差不多的阅读体验：<a href="/Ibara/" title="[paper] Planar SSSP">这里</a></p>
+<h2 id="restricted-shortest-paths---time-to-approximate">Restricted
+Shortest Paths - Time to Approximate!</h2>
+<p>参考资料：<a href="/SongshfHaasheer/" title="Weighted Hops — Restricted Shortest Path and Combintorial Flows">这里</a></p>
+<h2 id="problems-in-the-parallel-world">Problems in the Parallel
+World</h2>
+<h3 id="parallel-dfs">Parallel DFS</h3>
+<p>原版阅读体验：<a href="/KaiyuugyonoGenfuukei/" title="[paper] Parallel DFS">这里</a></p>
+<h3 id="parallel-reachability---introducing-shortcutting">Parallel
+Reachability - Introducing Shortcutting</h3>
+<p>差不多的阅读体验：<a href="/TheButterfly/" title="[paper] Reachability Shortcuts + Approximate Hopset">这里</a></p>
+<p>这是最早 Shortcut
+提出的地方，但因为我按照分类排序的，所以大家可能在上面已经看过什么是
+Shortcutting 了()。</p>
+<h3 id="parallel-dijkstra---growing-near-lists">Parallel Dijkstra -
+Growing Near Lists</h3>
+<p>初代阅读体验：<a href="/SkyofTwilight/" title="[paper] Parallel SSSP">这里</a></p>
+<h2 id="all-pair-problems---entering-the-fine-grained-realm">All-Pair
+Problems - Entering the Fine-Grained Realm</h2>
+<p>其实我不怎么会这个。</p>
+<p>一些参考资料：<a href="/SpinningSugwYarn/" title="Diameter 相关笔记">这里</a></p>
+<h2 id="dynamic-cases">Dynamic Cases</h2>
+<p>这个更是不会。可能是因为 Dynamic Path 太难了。有一些资料可以参考
+<a href="/ForThoseWhoRemain/" title="算法分析与设计2024 笔记">算设课程</a>。</p>
+<!-- flag of hidden posts -->
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+
+        
+
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Fancia and her friends</span>
+  </div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>
